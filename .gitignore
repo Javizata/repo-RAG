@@ -1,0 +1,19 @@
+__pycache__/
+*.pyc
+.env
+.venv/
+venv/
+env/
+.idea/
+.vscode/
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+*.log
+
+# Generated indexes and downloaded corpora must never be committed
+index/
+.rowrag/
+data/
+*.f32

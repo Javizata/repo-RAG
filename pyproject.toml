@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rowrag"
+version = "0.1.0"
+description = "Table-aware hybrid RAG with a neuro-symbolic table-QA step. Zero-dependency core."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = []
+
+[project.scripts]
+rowrag = "rowrag.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

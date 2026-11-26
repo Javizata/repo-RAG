@@ -1,0 +1,49 @@
+---
+title: Docker
+---
+
+## CPU only
+
+```shell
+docker run -d -v ollama:/root/.ollama -p 11434:11434 --name ollama ollama/ollama
+```
+
+## Install with Apt
+
+1.  Configure the repository
+
+    ```shell
+    curl -fsSL https://example.com/gpgkey \
+        | sudo gpg --dearmor -o /usr/share/keyrings/key.gpg
+    sudo apt-get update
+    ```
+
+2.  Install the packages
+
+    ```shell
+    sudo apt-get install -y toolkit
+    ```
+
+<Note>
+  Ollama defaults to the following context lengths based on VRAM:
+    - < 24 GiB VRAM: 4k context
+    - &gt;= 48 GiB VRAM: 256k context
+</Note>
+
+## Generate embeddings
+
+<Tabs>
+  <Tab title="CLI">
+    Generate embeddings directly from the command line:
+
+    ```shell
+    ollama run embeddinggemma "Hello world"
+    ```
+  </Tab>
+  <Tab title="Python">
+    ```python
+    import ollama
+    single = ollama.embed(model='x', input='y')
+    ```
+  </Tab>
+</Tabs>

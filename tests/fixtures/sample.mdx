@@ -1,0 +1,30 @@
+---
+title: "MDX sample"
+description: Something
+---
+import { Card } from '/snippets/card.mdx'
+export const meta = { a: 1 }
+
+# MDX sample
+
+<!-- a comment
+spanning lines -->
+
+<Card title="Model library" href="https://example.com/library">
+  Browse available models
+</Card>
+
+> [!NOTE]
+> Remember the **default** value.
+
+## Parameters
+
+| Parameter | Description | Value Type |
+| --------- | ----------- | ---------- |
+| num_ctx   | Context window size (Default: 2048) | int |
+| temperature | Sampling temperature (Default: 0.8) | float |
+| stop | Stop sequences with a pipe \| inside | string |
+
+```
+# not a heading
+```
