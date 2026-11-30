@@ -11,6 +11,7 @@ dist/
 build/
 .pytest_cache/
 *.log
+benchmark-results/
 
 # Generated indexes and downloaded corpora must never be committed
 index/

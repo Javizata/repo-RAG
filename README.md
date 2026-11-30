@@ -147,6 +147,17 @@ BM25 (41st with the initial settings), far outside any candidate pool. That is e
 (`full` mode). Run
 `rowrag eval --modes bm25,dense,rrf,union,rerank,full --answers` with your models to fill in the remaining rows.
 
+To compare local Ollama models on the same 33-question golden set and index:
+
+```bash
+python scripts/benchmark_models.py
+```
+
+By default this checks and evaluates `qwen2.5:7b` and `qwen3:8b` in `full` mode, including answer quality and
+latency. Ensure both models are pulled and the index exists first. The full answer evaluation makes multiple model
+calls per question and can take a while. JSON reports and a summary CSV are written to `benchmark-results/`.
+Override the model tags with `--models`, for example `python scripts/benchmark_models.py --models qwen3:4b qwen3:8b`.
+
 **Sensitivity of the chunking and BM25 parameters** (BM25 only, 30 answerable questions; one question is 3.3 points):
 
 | Change | hit@5 | hit@10 | MRR |
